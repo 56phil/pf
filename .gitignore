@@ -1,0 +1,7 @@
+# Build output
+/pf
+/build/
+/compile_commands.json
+
+# macOS
+.DS_Store
