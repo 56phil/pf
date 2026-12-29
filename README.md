@@ -1,5 +1,7 @@
 # pf
 
+[![CI](https://github.com/56phil/pf/actions/workflows/ci.yml/badge.svg)](https://github.com/56phil/pf/actions/workflows/ci.yml)
+
 `pf` factors arbitrary-precision integers into primes. It is a small C++23
 command-line program built on [CLN](https://www.ginac.de/CLN/), so inputs
 are limited only by memory, not by machine word size.
