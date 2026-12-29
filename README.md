@@ -94,6 +94,17 @@ capped at 16. Override the number of worker processes with `PF_THREADS`:
 PF_THREADS=4 ./pf 655367777777777777777777777777777777777377777777777777777777773
 ```
 
+## Releases
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds and
+tests the binary on Linux (x86_64 and arm64) and macOS, then attaches
+`pf-<tag>-<os>-<arch>.tar.gz` archives (binary, README, LICENSE) to a GitHub
+Release. The archives link against CLN at runtime, so install CLN with
+`brew install cln` or your distribution's package before running them.
+
+The workflow can also be started manually; that builds the binaries without
+publishing a release.
+
 ## Tests
 
 With Make:
