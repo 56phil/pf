@@ -13,6 +13,14 @@ test: pf test_ecm
 	./test_ecm
 	sh tests/cli.sh ./pf
 
+FORMAT_FILES := src/main.cpp src/ecm.hpp tests/test_ecm.cpp
+
+format:
+	clang-format --style=file -i $(FORMAT_FILES)
+
+format-check:
+	clang-format --style=file --dry-run --Werror $(FORMAT_FILES)
+
 # Compilation database for clangd/neovim.
 compile_commands.json: src/main.cpp src/ecm.hpp tests/test_ecm.cpp
 	@printf '[\n  {\n    "directory": "%s",\n    "file": "src/main.cpp",\n    "command": "%s %s %s -c src/main.cpp"\n  },\n  {\n    "directory": "%s",\n    "file": "tests/test_ecm.cpp",\n    "command": "%s %s %s -Isrc -c tests/test_ecm.cpp"\n  }\n]\n' \

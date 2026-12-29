@@ -118,6 +118,13 @@ ctest --test-dir build --output-on-failure
   leading zeros, stdin input, multiple arguments, and the invalid-input exit
   status.
 
+Formatting is enforced with `.clang-format` in CI. Locally:
+
+```sh
+make format        # rewrite sources in place
+make format-check  # fail if sources are not formatted
+```
+
 ## How it works
 
 `pf` picks the cheapest method that can make progress, then recurses on every
@@ -157,6 +164,7 @@ MIT — see [LICENSE](LICENSE).
 
 ```text
 .
+├── .clang-format         code style, checked in CI
 ├── CMakeLists.txt      CMake build, exports compile database
 ├── Makefile            Make build and `make compdb`
 ├── src/
