@@ -28,6 +28,9 @@ brew install cln pkg-config
 
 # Debian / Ubuntu
 sudo apt install libcln-dev pkg-config g++ make cmake
+
+# Arch Linux
+sudo pacman -S cln pkgconf gcc make cmake
 ```
 
 ## Build
@@ -145,6 +148,10 @@ rho are documented in `src/main.cpp`.
   no implementation can guarantee a fast answer for every input.
 - Trial division and rho are deterministic; ECM's curve sequence is
   deterministic for a given input and level, so runs are reproducible.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Layout
 
