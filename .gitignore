@@ -1,5 +1,6 @@
 # Build output
 /pf
+/test_ecm
 /build/
 /compile_commands.json
 

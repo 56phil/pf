@@ -89,6 +89,30 @@ capped at 16. Override the number of worker processes with `PF_THREADS`:
 PF_THREADS=4 ./pf 655367777777777777777777777777777777777377777777777777777777773
 ```
 
+## Tests
+
+With Make:
+
+```sh
+make test
+```
+
+This builds and runs the unit tests, then the CLI integration tests. With
+CMake, the same tests are registered with CTest:
+
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+- `tests/test_ecm.cpp` checks the modular helpers, both sieves, the
+  Montgomery group law (against independent affine arithmetic on a small
+  prime field), and ECM on a small semiprime.
+- `tests/cli.sh` checks exact output for primes, composites, negative values,
+  leading zeros, stdin input, multiple arguments, and the invalid-input exit
+  status.
+
 ## How it works
 
 `pf` picks the cheapest method that can make progress, then recurses on every
@@ -129,8 +153,11 @@ rho are documented in `src/main.cpp`.
 ├── src/
 │   ├── main.cpp        CLI, trial division, rho, recursion, formatting
 │   └── ecm.hpp         ECM stages 1 and 2, sieve, forked workers
+├── tests/
+│   ├── test_ecm.cpp    unit tests for ECM arithmetic
+│   └── cli.sh          end-to-end CLI tests
 └── README.md
 ```
 
-Generated artifacts (`pf`, `build/`, `compile_commands.json`) are ignored by
-Git.
+Generated artifacts (`pf`, `test_ecm`, `build/`, `compile_commands.json`) are
+ignored by Git.
