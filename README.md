@@ -97,10 +97,13 @@ PF_THREADS=4 ./pf 65536777777777777777777777777777777777737777777777777777777777
 ## Releases
 
 Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds and
-tests the binary on Linux (x86_64 and arm64) and macOS, then attaches
-`pf-<tag>-<os>-<arch>.tar.gz` archives (binary, README, LICENSE) to a GitHub
-Release. The archives link against CLN at runtime, so install CLN with
-`brew install cln` or your distribution's package before running them.
+tests Linux binaries (x86_64 and arm64) and publishes
+`pf-<tag>-<os>-<arch>.tar.gz` archives (binary, README, LICENSE) on a GitHub
+Release. macOS builds are best-effort: when a macOS runner is available the
+binary is attached to the same release, but capacity-constrained macOS
+runners never block the Linux release. The archives link against CLN at
+runtime, so install CLN with `brew install cln` or your distribution's
+package before running them.
 
 The workflow can also be started manually; that builds the binaries without
 publishing a release.
